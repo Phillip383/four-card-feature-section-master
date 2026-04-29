@@ -1,0 +1,133 @@
+//COLORS
+$Red: hsl(0, 78%, 62%);
+$Cyan: hsl(180, 62%, 55%);
+$Orange: hsl(34, 97%, 64%);
+$Blue: hsl(212, 86%, 64%);
+
+$Grey-500: hsl(234, 12%, 34%);
+$Grey-400: hsl(212, 6%, 44%);
+$White: hsl(0, 0%, 100%);
+
+//MIXINS
+
+@mixin poppins-font($size: 15px, $weight: 400, $style: normal) {
+  font-family: "Poppins", sans-serif;
+  font-style: $style;
+  font-weight: $weight;
+  font-size: $size;
+}
+
+@mixin flex($alignment: center, $justification: center, $direction: column) {
+  display: flex;
+  flex-direction: $direction;
+  align-items: $alignment;
+  justify-content: $justification;
+}
+
+//STYLE
+
+body {
+  @include poppins-font();
+  padding: 1.5em;
+  color: $Grey-500;
+}
+
+.intro {
+  width: 100%;
+}
+
+.desc {
+  max-width: 500px;
+  text-align: center;
+}
+
+.title {
+  font-size: 1.6em;
+}
+
+//UTIL
+
+.flex-center {
+  @include flex();
+}
+
+//CARDS
+
+.cards {
+  @include flex();
+  gap: 2em;
+}
+
+.card {
+  @include flex(flex-start, center, column);
+  padding: 2em 2em 3em 2em;
+  gap: 0;
+  border: 0px solid;
+  box-sizing: border-box;
+  border-top-width: 8px;
+  border-radius: 10px;
+  width: clamp(325px, 60%, 400px);
+  background-color: $White;
+  box-shadow: 5px 2px 10px 2px $Grey-400;
+  h2 {
+    margin: 0;
+  }
+  p {
+    margin: 0;
+  }
+}
+
+.card-title {
+  @include poppins-font(1em, 600, normal);
+}
+
+.card-icon {
+  padding-top: 2em;
+  align-self: flex-end;
+  justify-self: flex-end;
+}
+
+.border-blue {
+  border-color: $Blue;
+}
+
+.border-red {
+  border-color: $Red;
+}
+
+.border-orange {
+  border-color: $Orange;
+}
+
+.border-cyan {
+  border-color: $Cyan;
+}
+
+//FONTS
+
+.poppins-thin {
+  @include poppins-font(1em, 200, normal);
+}
+
+.poppins-reg {
+  @include poppins-font(1em, 400, normal);
+}
+
+.poppins-smbold {
+  @include poppins-font(1em, 600, normal);
+}
+
+//FOOTER
+.attribution {
+  font-size: 0.6875rem;
+  text-align: center;
+}
+.attribution a {
+  color: hsl(228, 45%, 44%);
+}
+
+@media screen and (min-width: 800px) {
+  .cards {
+    display: grid;
+  }
+}
